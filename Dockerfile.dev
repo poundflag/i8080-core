@@ -1,5 +1,0 @@
-FROM gcc
-WORKDIR /app
-RUN apt-get update
-RUN apt-get install -y clang-format
-RUN apt-get install -y cppcheck
