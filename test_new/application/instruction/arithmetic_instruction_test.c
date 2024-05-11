@@ -1,6 +1,7 @@
-#include "../../src_new/instruction/arithmetic_instruction.c"
+#include "../../src_new/application/instruction/arithmetic_instruction.c"
 #include "../../src_new/repository/memory/memory_repository.h"
 #include "../../src_new/entity/register/register_handler.h"
+#include "../../src_new/entity/register_pair/register_pair_handler.h"
 #include "../../unity/src/unity.h"
 #include <stdbool.h>
 

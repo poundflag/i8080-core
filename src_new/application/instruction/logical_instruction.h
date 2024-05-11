@@ -5,8 +5,8 @@
 #ifndef _LOGICAL_INSTRUCTION_H_
 #define _LOGICAL_INSTRUCTION_H_
 
-#include "../entity/register/register_handler.h"
-#include "../entity/register_pair/register_pair_enum.h"
+#include "../../entity/register/register_enum.h"
+#include "../../entity/register_pair/register_pair_enum.h"
 #include <stdbool.h>
 #include <stdint.h>
 

@@ -1,9 +1,13 @@
-#include "../../src_new/instruction/logical_instruction.c"
+#include "../../src_new/application/instruction/logical_instruction.h"
 #include "../../src_new/repository/memory/memory_repository.h"
 #include "../../src_new/repository/io/io_repository.h"
 #include "../../src_new/entity/register/register_handler.h"
-#include "../../src_new/entity/stack/stack_handler.h"
+#include "../../src_new/entity/program_counter/program_counter_handler.h"
+#include "../../src_new/entity/register_pair/register_pair_handler.h"
+#include "../../src_new/application/stack/stack_handler.h"
+#include "../../src_new/presentation/cpu_bus_interactor.h"
 #include "../../unity/src/unity.h"
+#include "register_pair_enum.h"
 #include <stdbool.h>
 
 uint8_t io_device_stub(uint8_t port_address, uint8_t value, ACCESS_MODE access_mode) {
@@ -12,17 +16,12 @@ uint8_t io_device_stub(uint8_t port_address, uint8_t value, ACCESS_MODE access_m
 }
 
 void setUp() {
-    set_register(REG_A, 0);
-    set_register(REG_B, 0);
-    set_register(REG_C, 0);
-    set_register(REG_D, 0);
-    set_register(REG_E, 0);
-    set_register(REG_H, 0);
-    set_register(REG_L, 0);
-    set_register(REG_F, 2);
     set_program_counter(0);
+    set_register(REG_A, 0);
+    set_register_pair(PAIR_B, 0);
     write_to_memory(0x0010, 0);
     set_io_device(0x20, io_device_stub);
+    write_to_memory(0x0011, 0);
 }
 
 void test_mov_test() {
@@ -48,20 +47,19 @@ void test_mvi_test() {
 }
 
 void test_lxi_test() {
-    set_program_counter(0);
     bool result = false;
     write_to_memory(1, 0x12);
     write_to_memory(2, 0x34);
 
     result = lxi(PAIR_B, 0);
     TEST_ASSERT_EQUAL_INT(get_program_counter(), 1);
-    TEST_ASSERT_EQUAL_INT(read_from_memory(get_program_counter()), 0x12);
+    TEST_ASSERT_EQUAL_INT(get_data_bus(), 0x12);
     TEST_ASSERT_EQUAL_INT(get_register_pair(PAIR_B), 0);
     TEST_ASSERT_EQUAL_INT(result, 0);
 
     result = lxi(PAIR_B, 1);
     TEST_ASSERT_EQUAL_INT(get_program_counter(), 2);
-    TEST_ASSERT_EQUAL_INT(read_from_memory(get_program_counter()), 0x34);
+    TEST_ASSERT_EQUAL_INT(get_data_bus(), 0x34);
     TEST_ASSERT_EQUAL_INT(get_register_pair(PAIR_B), 0x0012);
     TEST_ASSERT_EQUAL_INT(result, 0);
 
@@ -80,19 +78,19 @@ void test_lda_test() {
 
     result = lda(0, &temporary_address);
     TEST_ASSERT_EQUAL_INT(get_program_counter(), 1);
-    TEST_ASSERT_EQUAL_INT(read_from_memory(get_program_counter()), 0x10);
+    TEST_ASSERT_EQUAL_INT(get_data_bus(), 0x10);
     TEST_ASSERT_EQUAL_INT(get_register(REG_A), 0);
     TEST_ASSERT_EQUAL_INT(result, 0);
 
     result = lda(1, &temporary_address);
     TEST_ASSERT_EQUAL_INT(get_program_counter(), 2);
-    TEST_ASSERT_EQUAL_INT(read_from_memory(get_program_counter()), 0x00);
+    TEST_ASSERT_EQUAL_INT(get_data_bus(), 0x00);
     TEST_ASSERT_EQUAL_INT(get_register(REG_A), 0);
     TEST_ASSERT_EQUAL_INT(result, 0);
 
     result = lda(2, &temporary_address);
     TEST_ASSERT_EQUAL_INT(get_program_counter(), 0x0010);
-    TEST_ASSERT_EQUAL_INT(read_from_memory(get_program_counter()), 55);
+    TEST_ASSERT_EQUAL_INT(get_data_bus(), 55);
     TEST_ASSERT_EQUAL_INT(temporary_address, 2);
     TEST_ASSERT_EQUAL_INT(get_register(REG_A), 0);
     TEST_ASSERT_EQUAL_INT(result, 0);
@@ -113,19 +111,19 @@ void test_sta_test() {
 
     result = sta(0, &temporary_address);
     TEST_ASSERT_EQUAL_INT(get_program_counter(), 1);
-    TEST_ASSERT_EQUAL_INT(read_from_memory(get_program_counter()), 0x10);
+    TEST_ASSERT_EQUAL_INT(get_data_bus(), 0x10);
     TEST_ASSERT_EQUAL_INT(read_from_memory(0x0010), 0);
     TEST_ASSERT_EQUAL_INT(result, 0);
 
     result = sta(1, &temporary_address);
     TEST_ASSERT_EQUAL_INT(get_program_counter(), 2);
-    TEST_ASSERT_EQUAL_INT(read_from_memory(get_program_counter()), 0x00);
+    TEST_ASSERT_EQUAL_INT(get_data_bus(), 0x00);
     TEST_ASSERT_EQUAL_INT(read_from_memory(0x0010), 0);
     TEST_ASSERT_EQUAL_INT(result, 0);
 
     result = sta(2, &temporary_address);
     TEST_ASSERT_EQUAL_INT(get_program_counter(), 0x0010);
-    TEST_ASSERT_EQUAL_INT(read_from_memory(temporary_address), 0xFF);
+    TEST_ASSERT_EQUAL_INT(get_data_bus(), 0xFF);
     TEST_ASSERT_EQUAL_INT(temporary_address, 2);
     TEST_ASSERT_EQUAL_INT(read_from_memory(0x0010), 0);
     TEST_ASSERT_EQUAL_INT(result, 0);
@@ -134,7 +132,7 @@ void test_sta_test() {
     TEST_ASSERT_EQUAL_INT(get_register(REG_A), 55);
     TEST_ASSERT_EQUAL_INT(read_from_memory(0x0010), 55);
     TEST_ASSERT_EQUAL_INT(get_program_counter(), 2);
-    TEST_ASSERT_EQUAL_INT(read_from_memory(get_program_counter()), 0);
+    TEST_ASSERT_EQUAL_INT(get_data_bus(), 0);
     TEST_ASSERT_EQUAL_INT(result, 1);
 }
 
@@ -149,32 +147,32 @@ void test_lhld_test() {
     result = lhld(0, &temporary_address);
     TEST_ASSERT_EQUAL_INT(result, false);
     TEST_ASSERT_EQUAL_INT(get_program_counter(), 1);
-    TEST_ASSERT_EQUAL_INT(read_from_memory(get_program_counter()), 0x10);
+    TEST_ASSERT_EQUAL_INT(get_data_bus(), 0x10);
     TEST_ASSERT_EQUAL_INT(get_register_pair(PAIR_H), 0);
 
     result = lhld(1, &temporary_address);
     TEST_ASSERT_EQUAL_INT(result, false);
     TEST_ASSERT_EQUAL_INT(get_program_counter(), 2);
-    TEST_ASSERT_EQUAL_INT(read_from_memory(get_program_counter()), 0x00);
+    TEST_ASSERT_EQUAL_INT(get_data_bus(), 0x00);
     TEST_ASSERT_EQUAL_INT(get_register_pair(PAIR_H), 0);
 
     result = lhld(2, &temporary_address);
     TEST_ASSERT_EQUAL_INT(result, false);
     TEST_ASSERT_EQUAL_INT(get_program_counter(), 0x0010);
-    TEST_ASSERT_EQUAL_INT(read_from_memory(get_program_counter()), 0x12);
+    TEST_ASSERT_EQUAL_INT(get_data_bus(), 0x12);
     TEST_ASSERT_EQUAL_INT(temporary_address, 2);
     TEST_ASSERT_EQUAL_INT(get_register_pair(PAIR_H), 0);
 
     result = lhld(3, &temporary_address);
     TEST_ASSERT_EQUAL_INT(result, false);
     TEST_ASSERT_EQUAL_INT(get_program_counter(), 0x0011);
-    TEST_ASSERT_EQUAL_INT(read_from_memory(get_program_counter()), 0x34);
+    TEST_ASSERT_EQUAL_INT(get_data_bus(), 0x34);
     TEST_ASSERT_EQUAL_INT(temporary_address, 2);
     TEST_ASSERT_EQUAL_INT(get_register_pair(PAIR_H), 0x0012);
 
     result = lhld(4, &temporary_address);
     TEST_ASSERT_EQUAL_INT(result, true);
-    TEST_ASSERT_EQUAL_INT(read_from_memory(get_program_counter()), 0);
+    TEST_ASSERT_EQUAL_INT(get_data_bus(), 0);
     TEST_ASSERT_EQUAL_INT(get_program_counter(), 2);
     TEST_ASSERT_EQUAL_INT(get_register_pair(PAIR_H), 0x3412);
 }
@@ -189,18 +187,18 @@ void test_shld_test() {
     result = shld(0, &temporary_address);
     TEST_ASSERT_EQUAL_INT(result, false);
     TEST_ASSERT_EQUAL_INT(get_program_counter(), 1);
-    TEST_ASSERT_EQUAL_INT(read_from_memory(get_program_counter()), 0x10);
+    TEST_ASSERT_EQUAL_INT(get_data_bus(), 0x10);
 
     result = shld(1, &temporary_address);
     TEST_ASSERT_EQUAL_INT(result, false);
     TEST_ASSERT_EQUAL_INT(get_program_counter(), 2);
-    TEST_ASSERT_EQUAL_INT(read_from_memory(get_program_counter()), 0x00);
+    TEST_ASSERT_EQUAL_INT(get_data_bus(), 0x00);
 
     result = shld(2, &temporary_address);
     TEST_ASSERT_EQUAL_INT(result, false);
     TEST_ASSERT_EQUAL_INT(get_program_counter(), 0x0010);
     TEST_ASSERT_EQUAL_INT(temporary_address, 2);
-    TEST_ASSERT_EQUAL_INT(read_from_memory(temporary_address), 0xFF);
+    TEST_ASSERT_EQUAL_INT(get_data_bus(), 0xFF);
 
     result = shld(3, &temporary_address);
     TEST_ASSERT_EQUAL_INT(result, false);
@@ -208,14 +206,14 @@ void test_shld_test() {
     TEST_ASSERT_EQUAL_INT(temporary_address, 2);
     TEST_ASSERT_EQUAL_INT(read_from_memory(0x0010), 0x34);
     TEST_ASSERT_EQUAL_INT(read_from_memory(0x0011), 0x00);
-    TEST_ASSERT_EQUAL_INT(read_from_memory(get_program_counter()), 0xFF);
+    TEST_ASSERT_EQUAL_INT(get_data_bus(), 0xFF);
 
     result = shld(4, &temporary_address);
     TEST_ASSERT_EQUAL_INT(result, true);
     TEST_ASSERT_EQUAL_INT(get_program_counter(), 2);
     TEST_ASSERT_EQUAL_INT(read_from_memory(0x0010), 0x34);
     TEST_ASSERT_EQUAL_INT(read_from_memory(0x0011), 0x12);
-    TEST_ASSERT_EQUAL_INT(read_from_memory(get_program_counter()), 0);
+    TEST_ASSERT_EQUAL_INT(get_data_bus(), 0);
 }
 
 void test_ldax_test() {
@@ -227,13 +225,13 @@ void test_ldax_test() {
     result = ldax(PAIR_B, 0, &temporary_address);
     TEST_ASSERT_EQUAL_INT(result, false);
     TEST_ASSERT_EQUAL_INT(get_program_counter(), 0x0010);
-    TEST_ASSERT_EQUAL_INT(read_from_memory(get_program_counter()), 74);
+    TEST_ASSERT_EQUAL_INT(get_data_bus(), 74);
     TEST_ASSERT_EQUAL_INT(get_register(REG_A), 0);
 
     result = ldax(PAIR_B, 1, &temporary_address);
     TEST_ASSERT_EQUAL_INT(result, true);
     TEST_ASSERT_EQUAL_INT(get_program_counter(), 0);
-    TEST_ASSERT_EQUAL_INT(read_from_memory(get_program_counter()), 0);
+    TEST_ASSERT_EQUAL_INT(get_data_bus(), 0);
     TEST_ASSERT_EQUAL_INT(get_register(REG_A), 74);
 }
 
@@ -247,13 +245,13 @@ void test_stax_test() {
     TEST_ASSERT_EQUAL_INT(result, false);
     TEST_ASSERT_EQUAL_INT(get_program_counter(), 0x0010);
     TEST_ASSERT_EQUAL_INT(read_from_memory(0x0010), 0);
-    TEST_ASSERT_EQUAL_INT(read_from_memory(temporary_address), 0xFF);
+    TEST_ASSERT_EQUAL_INT(get_data_bus(), 0xFF);
 
     result = stax(PAIR_B, 1, &temporary_address);
     TEST_ASSERT_EQUAL_INT(result, true);
     TEST_ASSERT_EQUAL_INT(get_program_counter(), 0);
     TEST_ASSERT_EQUAL_INT(read_from_memory(0x0010), 74);
-    TEST_ASSERT_EQUAL_INT(read_from_memory(get_program_counter()), 0);
+    TEST_ASSERT_EQUAL_INT(get_data_bus(), 0);
 }
 
 void test_xchg_test() {
@@ -288,18 +286,18 @@ void test_push_test() {
     bool result = push(PAIR_B, 0, &temporary_address);
     TEST_ASSERT_EQUAL_INT(result, false);
     TEST_ASSERT_EQUAL_INT(get_program_counter(), 9);
-    TEST_ASSERT_EQUAL_INT(read_from_memory(get_program_counter()), 0xFF);
+    TEST_ASSERT_EQUAL_INT(get_data_bus(), 0xFF);
 
     result = push(PAIR_B, 1, &temporary_address);
     TEST_ASSERT_EQUAL_INT(result, false);
     TEST_ASSERT_EQUAL_INT(get_program_counter(), 8);
-    TEST_ASSERT_EQUAL_INT(read_from_memory(get_program_counter()), 0xFF);
+    TEST_ASSERT_EQUAL_INT(get_data_bus(), 0xFF);
 
     result = push(PAIR_B, 2, &temporary_address);
     TEST_ASSERT_EQUAL_INT(result, true);
     TEST_ASSERT_EQUAL_INT(get_program_counter(), 0);
     TEST_ASSERT_EQUAL_INT(pull_word(), 0x1234);
-    TEST_ASSERT_EQUAL_INT(read_from_memory(get_program_counter()), 0);
+    TEST_ASSERT_EQUAL_INT(get_data_bus(), 0);
 }
 
 void test_pop_test() {
@@ -309,15 +307,15 @@ void test_pop_test() {
 
     bool result = pop(PAIR_B, 0, &temporary_address);
     TEST_ASSERT_EQUAL_INT(result, false);
-    TEST_ASSERT_EQUAL_INT(get_program_counter(), 7);
+    TEST_ASSERT_EQUAL_INT(get_address_bus(), 7);
 
     result = pop(PAIR_B, 1, &temporary_address);
     TEST_ASSERT_EQUAL_INT(result, false);
-    TEST_ASSERT_EQUAL_INT(get_program_counter(), 6);
+    TEST_ASSERT_EQUAL_INT(get_address_bus(), 6);
 
     result = pop(PAIR_B, 2, &temporary_address);
     TEST_ASSERT_EQUAL_INT(result, true);
-    TEST_ASSERT_EQUAL_INT(get_program_counter(), 0);
+    TEST_ASSERT_EQUAL_INT(get_address_bus(), 0);
     TEST_ASSERT_EQUAL_INT(get_register_pair(PAIR_B), 0x1234);
 }
 
@@ -347,9 +345,8 @@ void test_in_test() {
 
     result = in(1);
     TEST_ASSERT_EQUAL_INT(0xFE, get_register(REG_A));
-    uint8_t input_port = read_from_memory(get_program_counter());
-    TEST_ASSERT_EQUAL_INT(0xFE, input_port | (input_port << 8));
-    TEST_ASSERT_EQUAL_INT(0x2020, get_program_counter());
+    TEST_ASSERT_EQUAL_INT(0xFE, get_data_bus());
+    TEST_ASSERT_EQUAL_INT(0x2020, get_address_bus());
 
     result = in(2);
     TEST_ASSERT_EQUAL_INT(result, true);
@@ -363,17 +360,17 @@ void test_out_test() {
 
     result = out(1);
     TEST_ASSERT_EQUAL_INT(0xEE, get_register(REG_B));
-    TEST_ASSERT_EQUAL_INT(0xFF, read_from_memory(get_program_counter()));
-    TEST_ASSERT_EQUAL_INT(0x2020, get_program_counter());
+    TEST_ASSERT_EQUAL_INT(0xFF, get_data_bus());
+    TEST_ASSERT_EQUAL_INT(0x2020, get_address_bus());
 
     result = out(2);
     TEST_ASSERT_EQUAL_INT(result, true);
 }
 
 void test_hlt_test() {
-    TEST_ASSERT_EQUAL_INT(0, get_program_counter());
-    TEST_ASSERT_EQUAL_INT(0, read_from_memory(get_program_counter()));
+    TEST_ASSERT_EQUAL_INT(0, get_address_bus());
+    TEST_ASSERT_EQUAL_INT(0, get_data_bus());
     hlt();
-    TEST_ASSERT_EQUAL_INT(0xFF, get_program_counter());
-    TEST_ASSERT_EQUAL_INT(0xFF, read_from_memory(get_program_counter()));
+    TEST_ASSERT_EQUAL_INT(0xFF, get_address_bus());
+    TEST_ASSERT_EQUAL_INT(0xFF, get_data_bus());
 }

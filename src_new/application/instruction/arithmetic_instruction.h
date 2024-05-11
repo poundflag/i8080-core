@@ -1,13 +1,13 @@
-#include "../../entity/register/register_handler.h"
-#include "../../entity/register_pair/register_pair_handler.h"
-#include <stdbool.h>
-
 /**
  * @file arithmetic_instruction.h
  * @brief Defines various arithmetic instructions.
  */
 #ifndef _ARITHMETIC_INSTRUCTION_H_
 #define _ARITHMETIC_INSTRUCTION_H_
+
+#include "../../entity/register/register_enum.h"
+#include "../../entity/register_pair/register_pair_enum.h"
+#include <stdbool.h>
 
 /**
  * @brief Adds the value of a specified register to the accumulator (A).

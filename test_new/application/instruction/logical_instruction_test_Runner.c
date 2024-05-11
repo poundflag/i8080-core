@@ -2,10 +2,14 @@
 
 /*=======Automagically Detected Files To Include=====*/
 #include "unity.h"
+#include "../../src_new/application/instruction/logical_instruction.h"
 #include "../../src_new/repository/memory/memory_repository.h"
-#include "../../src_new/repository/io/io_repository.h"
 #include "../../src_new/entity/register/register_handler.h"
-#include "../../src_new/entity/stack/stack_handler.h"
+#include "../../src_new/entity/program_counter/program_counter_handler.h"
+#include "../../src_new/entity/register_pair/register_pair_handler.h"
+#include "../../src_new/application/stack/stack_handler.h"
+#include "../../src_new/presentation/cpu_bus_interactor.h"
+#include "register_pair_enum.h"
 #include <stdbool.h>
 
 /*=======External Functions This Runner Calls=====*/
@@ -92,25 +96,25 @@ static void run_test(UnityTestFunction func, const char* name, UNITY_LINE_TYPE l
 /*=======MAIN=====*/
 int main(void)
 {
-  UnityBegin("instruction/logical_instruction_test.c");
-  run_test(test_mov_test, "test_mov_test", 28);
-  run_test(test_mvi_test, "test_mvi_test", 36);
-  run_test(test_lxi_test, "test_lxi_test", 50);
-  run_test(test_lda_test, "test_lda_test", 73);
-  run_test(test_sta_test, "test_sta_test", 106);
-  run_test(test_lhld_test, "test_lhld_test", 141);
-  run_test(test_shld_test, "test_shld_test", 182);
-  run_test(test_ldax_test, "test_ldax_test", 221);
-  run_test(test_stax_test, "test_stax_test", 240);
-  run_test(test_xchg_test, "test_xchg_test", 259);
-  run_test(test_rst_test, "test_rst_test", 271);
-  run_test(test_push_test, "test_push_test", 283);
-  run_test(test_pop_test, "test_pop_test", 305);
-  run_test(test_xthl_test, "test_xthl_test", 324);
-  run_test(test_sphl_test, "test_sphl_test", 334);
-  run_test(test_in_test, "test_in_test", 342);
-  run_test(test_out_test, "test_out_test", 358);
-  run_test(test_hlt_test, "test_hlt_test", 373);
+  UnityBegin("application/instruction/logical_instruction_test.c");
+  run_test(test_mov_test, "test_mov_test", 18);
+  run_test(test_mvi_test, "test_mvi_test", 26);
+  run_test(test_lxi_test, "test_lxi_test", 40);
+  run_test(test_lda_test, "test_lda_test", 62);
+  run_test(test_sta_test, "test_sta_test", 95);
+  run_test(test_lhld_test, "test_lhld_test", 130);
+  run_test(test_shld_test, "test_shld_test", 171);
+  run_test(test_ldax_test, "test_ldax_test", 210);
+  run_test(test_stax_test, "test_stax_test", 229);
+  run_test(test_xchg_test, "test_xchg_test", 248);
+  run_test(test_rst_test, "test_rst_test", 260);
+  run_test(test_push_test, "test_push_test", 272);
+  run_test(test_pop_test, "test_pop_test", 294);
+  run_test(test_xthl_test, "test_xthl_test", 313);
+  run_test(test_sphl_test, "test_sphl_test", 323);
+  run_test(test_in_test, "test_in_test", 331);
+  run_test(test_out_test, "test_out_test", 346);
+  run_test(test_hlt_test, "test_hlt_test", 361);
 
   return UnityEnd();
 }

@@ -1,5 +1,5 @@
 #include "../../../src_new/repository/memory/memory_repository.h"
-#include "../../../src_new/entity/stack/stack_handler.c"
+#include "../../../src_new/application/stack/stack_handler.c"
 #include "../../../unity/src/unity.h"
 
 void test_get_the_default_stack_pointer_address() { TEST_ASSERT_EQUAL_INT(get_stack_pointer(), 0); }
