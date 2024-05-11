@@ -33,12 +33,3 @@ add_test(register_test register_test)
 add_test(flag_register_processor_test flag_register_processor_test)
 
 add_test(register_pair_test register_pair_test)
-
-add_executable(stack_interactor_test
-stack/stack_interactor_test.c
-stack/stack_interactor_test_Runner.c
-)
-
-target_link_libraries(stack_interactor_test unity repository)
-
-add_test(stack_interactor_test stack_interactor_test)

@@ -1,8 +1,8 @@
 #include "arithmetic_instruction.h"
-#include "../repository/memory/memory_repository.h"
-#include "../entity/register/flag_register_processor.h"
-#include "../entity/register/flag_register_enum.h"
-#include "../entity/program_counter/program_counter_handler.h"
+#include "../../repository/memory/memory_repository.h"
+#include "../../entity/register/flag_register_processor.h"
+#include "../../entity/register/flag_register_enum.h"
+#include "../../entity/program_counter/program_counter_handler.h"
 
 uint8_t alu_add(uint8_t value_one, uint8_t value_two, bool carry_bit) {
     set_register(REG_F, process_flag_register(value_one, value_two, carry_bit, true));

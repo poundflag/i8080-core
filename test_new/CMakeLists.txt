@@ -2,7 +2,7 @@ add_subdirectory(entity)
 
 add_subdirectory(repository)
 
-add_subdirectory(instruction)
+add_subdirectory(application)
 
 #add_executable(repository_test1
   #  repository/memory/memory_repository_ram.c

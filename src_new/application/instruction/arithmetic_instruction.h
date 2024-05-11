@@ -1,5 +1,5 @@
-#include "../entity/register/register_handler.h"
-#include "../entity/register_pair/register_pair_handler.h"
+#include "../../entity/register/register_handler.h"
+#include "../../entity/register_pair/register_pair_handler.h"
 #include <stdbool.h>
 
 /**

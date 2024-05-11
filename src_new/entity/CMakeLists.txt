@@ -10,12 +10,8 @@ set(REGISTER_PAIR_SRC
 set(PROGRAM_COUNTER_SRC
         program_counter/program_counter_handler.c)
 
-set(STACK_SRC
-        stack/stack_handler.c
-)
-
 add_library(${PROJECT_NAME}
-        ${REGISTER_SRC} ${REGISTER_PAIR_SRC} ${PROGRAM_COUNTER_SRC} ${STACK_SRC}
+        ${REGISTER_SRC} ${REGISTER_PAIR_SRC} ${PROGRAM_COUNTER_SRC}
 )
 
 target_include_directories(${PROJECT_NAME}
@@ -23,5 +19,4 @@ target_include_directories(${PROJECT_NAME}
         ${PROJECT_SOURCE_DIR}/register
         ${PROJECT_SOURCE_DIR}/register_pair
         ${PROJECT_SOURCE_DIR}/program_counter
-        ${PROJECT_SOURCE_DIR}/stack
 )

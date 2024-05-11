@@ -2,7 +2,7 @@ add_subdirectory(entity)
 
 add_subdirectory(repository)
 
-add_subdirectory(instruction)
+add_subdirectory(application)
 
 add_subdirectory(presentation)
 
