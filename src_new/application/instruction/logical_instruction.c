@@ -1,11 +1,11 @@
 #include "logical_instruction.h"
-#include "../../repository/memory/memory_repository.h"
-#include "../../repository/io/io_repository.h"
+#include <memory/memory_repository.h>
+#include <io/io_repository.h>
 #include "../stack/stack_handler.h"
-#include "../../entity/program_counter/program_counter_handler.h"
-#include "../../entity/register_pair/register_pair_handler.h"
-#include "../../entity/register/register_handler.h"
-#include "../../presentation/cpu_status_interactor.h"
+#include <program_counter/program_counter_handler.h>
+#include <register_pair/register_pair_handler.h>
+#include <register/register_handler.h>
+#include <cpu_status_interactor.h>
 #include <stdio.h>
 
 void print_error_invalid_cycle(char *instruction_name) { fprintf(stderr, "Invalid machine cycle in logical instruction: %s\n", instruction_name); }

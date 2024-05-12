@@ -9,7 +9,6 @@
 #include "../../src_new/entity/register_pair/register_pair_handler.h"
 #include "../../src_new/application/stack/stack_handler.h"
 #include "../../src_new/presentation/cpu_bus_interactor.h"
-#include "register_pair_enum.h"
 #include <stdbool.h>
 
 /*=======External Functions This Runner Calls=====*/

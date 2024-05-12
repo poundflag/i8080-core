@@ -16,7 +16,5 @@ add_library(${PROJECT_NAME}
 
 target_include_directories(${PROJECT_NAME}
     PUBLIC
-        ${PROJECT_SOURCE_DIR}/register
-        ${PROJECT_SOURCE_DIR}/register_pair
-        ${PROJECT_SOURCE_DIR}/program_counter
+        ${PROJECT_SOURCE_DIR}/
 )

@@ -7,7 +7,6 @@
 #include "../../src_new/application/stack/stack_handler.h"
 #include "../../src_new/presentation/cpu_bus_interactor.h"
 #include "../../unity/src/unity.h"
-#include "register_pair_enum.h"
 #include <stdbool.h>
 
 uint8_t io_device_stub(uint8_t port_address, uint8_t value, ACCESS_MODE access_mode) {
