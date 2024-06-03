@@ -25,4 +25,7 @@ bool is_interrupt_request_signal();
 void set_reset_signal(bool signal);
 bool is_reset_signal();
 
+void set_hold_signal(bool signal);
+bool is_hold_signal();
+
 #endif //_STATUS_INTERACTOR_H_

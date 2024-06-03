@@ -6,7 +6,7 @@
 #include <stack/stack_handler.h>
 #include <program_counter/program_counter_handler.h>
 #include <register/flag_register_enum.h>
-#include <register_pair/register_pair_handler.h>
+#include <register_pair/register_pair_interactor.h>
 #include <unity.h>
 #include <stdbool.h>
 

@@ -7,6 +7,7 @@ bool write_signal = false;
 bool interrupt_enable_signal = false;
 bool interrupt_request_signal = false;
 bool reset_signal = false;
+bool hold_signal = false;
 
 void set_ready_signal(bool signal) {
     ready_signal = signal;
@@ -64,3 +65,10 @@ bool is_reset_signal() {
     return reset_signal;
 }
 
+void set_hold_signal(bool signal) {
+    hold_signal = signal;
+}
+
+bool is_hold_signal() {
+    return hold_signal;
+}

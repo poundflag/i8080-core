@@ -12,14 +12,26 @@ set(STACK_SRC
 )
 
 set(DATA_ACCESS_SRC
-    data-access/memory_access.c
+    data_access/memory_access.c
 )
 
 set(STATUS_SRC
     status/status_interactor.c
 )
 
-add_library(${PROJECT_NAME} ${STACK_SRC} ${INSTRUCTION_SRC} ${DATA_ACCESS_SRC} ${STATUS_SRC})
+set(REGISTER_PAIR_SRC
+    register_pair/register_pair_interactor.c
+)
+
+set(REGISTER_SRC
+    register/register_interactor.c
+)
+
+set(CPU_CORE_SRC
+    cpu_core.c
+)
+
+add_library(${PROJECT_NAME} ${STACK_SRC} ${INSTRUCTION_SRC} ${DATA_ACCESS_SRC} ${STATUS_SRC} ${REGISTER_PAIR_SRC} ${REGISTER_SRC} ${CPU_CORE_SRC})
 
 target_link_libraries(${PROJECT_NAME} repository entity presentation)
 

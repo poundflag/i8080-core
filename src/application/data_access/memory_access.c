@@ -8,10 +8,9 @@ uint8_t access_memory_read(uint16_t address) {
 
     set_wait_signal(true);
     while (!request_memory_ready());
-    set_wait_signal(true);
+    set_wait_signal(false);
     set_ready_signal(true);
 
-    // TODO RESET SIGNAL
     // TODO MAYBE FUNCTION POINTER FOR MEMORY ALLOCATION LATER
 
     return read_from_memory(address);
@@ -23,7 +22,7 @@ void access_memory_write(uint16_t address, uint8_t value) {
 
     set_wait_signal(true);
     while (!request_memory_ready());
-    set_wait_signal(true);
+    set_wait_signal(false);
     set_ready_signal(true);
 
     write_to_memory(address, value);

@@ -5,9 +5,9 @@
 #include <stdbool.h>
 #include "register_enum.h"
 
-uint8_t get_register(Register_Enum source);
+uint8_t read_register(Register_Enum source);
 
-void set_register(Register_Enum destination, uint8_t value);
+void write_register(Register_Enum destination, uint8_t value);
 
 /**
  * @brief Gets the state of a specific bit within a register.

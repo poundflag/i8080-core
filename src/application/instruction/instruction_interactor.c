@@ -49,7 +49,7 @@ Register_Enum get_source_register(uint8_t opcode) {
     return 0;
 }
 
-bool decode_execute_instruction(uint8_t opcode, int machine_cycle) {
+bool decode_execute_instruction(uint8_t opcode) {
     switch (opcode) {
     case 0x00:
     case 0x10:

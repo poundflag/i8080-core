@@ -10,7 +10,11 @@ set(IO_SRC
     io/io_repository.h
 )
 
-add_library(${PROJECT_NAME} ${MEMORY_SRC} ${IO_SRC})
+set(FILE_SRC
+    file/file_repository.c
+)
+
+add_library(${PROJECT_NAME} ${MEMORY_SRC} ${IO_SRC} ${FILE_SRC})
 
 target_include_directories(${PROJECT_NAME}
     PUBLIC

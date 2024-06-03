@@ -15,9 +15,8 @@
  * It wont run the entire instruction but just the one machine cycle.
  *
  * @param[in] opcode The opcode of the instruction.
- * @param[in] machine_cycle The current machine cycle.
  * @return True if the operation was successful, otherwise false.
  */
-bool decode_execute_instruction(uint8_t opcode, int machine_cycle);
+bool decode_execute_instruction(uint8_t opcode);
 
 #endif //_INSTRUCTION_H_

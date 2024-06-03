@@ -1,9 +1,9 @@
 #include "logical_instruction.h"
 #include <io/io_repository.h>
 #include "../stack/stack_handler.h"
-#include "../data-access/memory_access.h"
+#include "../data_access/memory_access.h"
 #include <program_counter/program_counter_handler.h>
-#include <register_pair/register_pair_handler.h>
+#include "../register_pair/register_pair_interactor.h"
 #include <register/register_handler.h>
 #include <cpu_status_interactor.h>
 #include <stdint.h>

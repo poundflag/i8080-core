@@ -1,14 +1,14 @@
-#include <stdbool.h>
-#include <stdint.h>
-#include <stdlib.h>
-
 /**
- * @file file_io.h
+ * @file file_repository.h
  * @brief Defines file input/output operations for interacting with the actual system.
  */
 
-#ifndef _FILE_IO_H_
-#define _FILE_IO_H_
+#ifndef _FILE_REPOSITORY_H_
+#define _FILE_REPOSITORY_H_
+
+#include <stdbool.h>
+#include <stdint.h>
+#include <stdlib.h>
 
 /**
  * @struct File_Response
@@ -52,4 +52,4 @@ bool write_string_to_file(char *data, char *file_path);
  */
 bool remove_file(char *file_path);
 
-#endif //_FILE_IO_H_
+#endif //_FILE_REPOSITORY_H_

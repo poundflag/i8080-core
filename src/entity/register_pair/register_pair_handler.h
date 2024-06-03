@@ -4,8 +4,8 @@
 #include <stdint.h>
 #include "register_pair_enum.h"
 
-uint16_t get_register_pair(Register_Pair_Enum source);
+uint16_t read_register_pair(Register_Pair_Enum source);
 
-void set_register_pair(Register_Pair_Enum source, uint16_t value);
+void write_register_pair(Register_Pair_Enum source, uint16_t value);
 
 #endif //_REGISTER_PAIR_HANDLER_H_

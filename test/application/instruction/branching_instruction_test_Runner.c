@@ -10,7 +10,9 @@
 #include <stack/stack_handler.h>
 #include <program_counter/program_counter_handler.h>
 #include <register/flag_register_enum.h>
+#include <register_pair/register_pair_interactor.h>
 #include <register_pair/register_pair_handler.h>
+#include <register_pair/register_pair_enum.h>
 #include <stdbool.h>
 
 /*=======External Functions This Runner Calls=====*/
@@ -93,16 +95,16 @@ static void run_test(UnityTestFunction func, const char* name, UNITY_LINE_TYPE l
 int main(void)
 {
   UnityBegin("application/instruction/branching_instruction_test.c");
-  run_test(test_jmp_test, "test_jmp_test", 13);
-  run_test(test_jmp_conditional_true, "test_jmp_conditional_true", 38);
-  run_test(test_jmp_conditional_false, "test_jmp_conditional_false", 61);
-  run_test(test_call_test, "test_call_test", 84);
-  run_test(test_call_conditional_true, "test_call_conditional_true", 108);
-  run_test(test_call_conditional_false, "test_call_conditional_false", 133);
-  run_test(test_ret_test, "test_ret_test", 158);
-  run_test(test_ret_conditional_true, "test_ret_conditional_true", 167);
-  run_test(test_ret_conditional_false, "test_ret_conditional_false", 177);
-  run_test(test_pchl_test, "test_pchl_test", 188);
+  run_test(test_jmp_test, "test_jmp_test", 15);
+  run_test(test_jmp_conditional_true, "test_jmp_conditional_true", 28);
+  run_test(test_jmp_conditional_false, "test_jmp_conditional_false", 42);
+  run_test(test_call_test, "test_call_test", 56);
+  run_test(test_call_conditional_true, "test_call_conditional_true", 71);
+  run_test(test_call_conditional_false, "test_call_conditional_false", 87);
+  run_test(test_ret_test, "test_ret_test", 103);
+  run_test(test_ret_conditional_true, "test_ret_conditional_true", 115);
+  run_test(test_ret_conditional_false, "test_ret_conditional_false", 128);
+  run_test(test_pchl_test, "test_pchl_test", 142);
 
   return UnityEnd();
 }
